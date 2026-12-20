@@ -1,4 +1,4 @@
-已完成对京东 (jd.com) 与淘宝/天猫 (taobao.com / tmall.com) 生产前端脚本的实证分析，并基于分析结果编写、测试并打包了一款四层防御架构的 Firefox Manifest V3 扩展。
+京东 (jd.com) 与淘宝/天猫 (taobao.com / tmall.com) 生产前端脚本的实证分析，并基于分析结果编写、测试并打包了一款四层防御架构的 Firefox Manifest V3 扩展。
   
   ──────
   
