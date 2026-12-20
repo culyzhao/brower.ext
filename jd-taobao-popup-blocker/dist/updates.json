@@ -3,9 +3,9 @@
     "jd-tb-popup-blocker@j.zcat.net": {
       "updates": [
         {
-          "version": "1.0.0",
-          "update_link": "https://github.com/culyzhao/net.zcat/raw/refs/heads/master/firefox/jd-taobao-popup-blocker.xpi",
-          "update_hash": "sha256:daa010c66008c38bbf8289f4f9e4bacb827139c30e1f659bcbb71fe218f1129a",
+          "version": "1.0.1",
+          "update_link": "https://github.com/culyzhao/brower.ext/raw/refs/heads/main/jd-taobao-popup-blocker/dist/jd-taobao-popup-blocker.xpi",
+          "update_hash": "sha256:2224db698b5193956bdbb8289ba8b941c2a1721afee4bdfb6f4eceb3a7e18de9",
           "applications": {
             "gecko": {
               "strict_min_version": "140.0"
