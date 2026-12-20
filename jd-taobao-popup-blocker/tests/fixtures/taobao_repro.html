@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-jtpb-test-site="taobao">
+<head>
+  <meta charset="UTF-8" />
+  <title>淘宝/天猫红包与补贴弹窗复现实验室</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; background: #fff7ed; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    button { padding: 8px 12px; border: 1px solid #fdba74; border-radius: 6px; background: #fff; cursor: pointer; }
+    button.promo { border-color: #ea580c; color: #c2410c; }
+    button.legit { border-color: #16a34a; color: #15803d; }
+    .log { background: #111827; color: #e5e7eb; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 12px; max-height: 220px; overflow: auto; }
+    .overlay-fixed { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99999999; display: flex; align-items: center; justify-content: center; }
+    .card { background: #fff; border-radius: 12px; padding: 24px; min-width: 320px; text-align: center; }
+    .corner-float { position: fixed; right: 16px; bottom: 16px; width: 180px; height: 220px; z-index: 9999; background: #dc2626; color: #fff; border-radius: 12px; padding: 14px; }
+  </style>
+  <link rel="stylesheet" href="../../extension/content/blocker.css" />
+</head>
+<body>
+  <h1>淘宝 / 天猫 (taobao.com / tmall.com) 弹窗复现实验室</h1>
+  <p>点击下方按钮模拟真实淘宝前端 PopSDK、搜索页 3 次点击限时补贴、右下角浮动红包与未知混淆弹窗。</p>
+
+  <div class="controls">
+    <button class="promo" onclick="spawnTbpcPop()">复现：TBPC PopSDK (5s后自动关闭)</button>
+    <button class="promo" onclick="spawnSearchSubsidy()">复现：搜索页限时补贴弹窗 (jgwgSuccessPop)</button>
+    <button class="promo" onclick="spawnRedpacketFloat()">复现：右下角浮动红包挂件 (redpacketFloat)</button>
+    <button class="promo" onclick="spawnObfuscatedSurprise()">复现：未知混淆类名“被优惠砸中”弹窗</button>
+    <button class="legit" onclick="spawnBaxiaVerify()">对照：安全验证弹窗 (baxia-dialog，不应拦截)</button>
+    <button onclick="toggleBlocker()">切换净化器开/关</button>
+  </div>
+
+  <div class="log" id="log"></div>
+
+  <script src="../../extension/content/blocker.js"></script>
+  <script>
+    const logEl = document.getElementById("log");
+    let enabled = true;
+    function log(msg) {
+      const line = document.createElement("div");
+      line.textContent = "[" + new Date().toLocaleTimeString() + "] " + msg;
+      logEl.prepend(line);
+    }
+    window.addEventListener("jtpb:recorded", (e) => {
+      log("已拦截 -> layer=" + e.detail.layer + " target=" + e.detail.target);
+    });
+    function toggleBlocker() {
+      enabled = !enabled;
+      if (window.__JTPB_TEST_API__) {
+        window.__JTPB_TEST_API__.setSettings({ enabled });
+      }
+      log("净化器状态切换为：" + (enabled ? "开启" : "关闭"));
+    }
+    function spawnTbpcPop() {
+      const root = document.createElement("div");
+      root.id = "J_TBPC_POP_home";
+      root.innerHTML = '<div class="pc-pop-sdk-container overlay-fixed"><div class="basic-pop-tmpl-wrapper"><div class="card"><h3>恭喜你获得限时红包</h3><p>¥8.8 无门槛</p><div class="tbpc_pop_countdown_close_desc">5s后自动关闭</div></div></div></div>';
+      document.body.appendChild(root);
+      setTimeout(() => root.remove(), 5000);
+      log("已触发：淘宝 PopSDK 限时红包弹窗 (5s后自动关闭)");
+    }
+    function spawnSearchSubsidy() {
+      const el = document.createElement("div");
+      el.className = "jgwgSuccessPop--Rz1Fdp1w overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>恭喜获得限时补贴</h3><p>仅剩 00:05:00</p><button>立即使用</button></div>';
+      document.body.appendChild(el);
+      log("已触发：搜索页 3 次点击未下单限时补贴弹窗");
+    }
+    function spawnRedpacketFloat() {
+      const el = document.createElement("div");
+      el.className = "redpacketFloat big corner-float";
+      el.innerHTML = '<h4>天降红包</h4><p>点击立领</p>';
+      document.body.appendChild(el);
+      log("已触发：右下角浮动红包挂件");
+    }
+    function spawnObfuscatedSurprise() {
+      const el = document.createElement("div");
+      el.className = "m_7f21_layer overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>恭喜！你被优惠砸中了</h3><p>扫码领 30 元大额神券</p><img alt="二维码" src="qr.png"/><p>3s后自动关闭</p></div>';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+      log("已触发：未知混淆类名“被优惠砸中”弹窗（测试启发式引擎）");
+    }
+    function spawnBaxiaVerify() {
+      const el = document.createElement("div");
+      el.className = "baxia-dialog overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>安全验证</h3><p>请完成滑块验证</p><button onclick="this.closest(\'.baxia-dialog\').remove()">关闭</button></div>';
+      document.body.appendChild(el);
+      log("已触发：安全验证弹窗（预期保留，不破坏风控校验）");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-jtpb-test-site="jd">
+<head>
+  <meta charset="UTF-8" />
+  <title>京东红包/优惠弹窗复现实验室</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; background: #f5f5f5; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    button { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; cursor: pointer; }
+    button.promo { border-color: #ef4444; color: #b91c1c; }
+    button.legit { border-color: #16a34a; color: #15803d; }
+    .log { background: #111827; color: #e5e7eb; padding: 12px; border-radius: 8px; font-family: monospace; font-size: 12px; max-height: 220px; overflow: auto; }
+    .overlay-fixed { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+    .card { background: #fff; border-radius: 12px; padding: 24px; min-width: 320px; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,0.25); }
+  </style>
+  <link rel="stylesheet" href="../../extension/content/blocker.css" />
+</head>
+<body>
+  <h1>京东 (jd.com) 红包与优惠覆盖层复现实验室</h1>
+  <p>点击下方按钮模拟真实京东前端生成的各类红包/优惠弹窗（含 5 秒自动关闭倒计时）与正常业务弹窗，对比观察拦截效果。</p>
+
+  <div class="controls">
+    <button class="promo" onclick="spawnDailyRedPack()">复现：日销红包 (5s倒计时环)</button>
+    <button class="promo" onclick="spawnUmcEquity()">复现：UMC 统一营销弹窗</button>
+    <button class="promo" onclick="spawnMarketingOverlay()">复现：MarketingOverlay 覆盖层</button>
+    <button class="promo" onclick="spawnObfuscatedQrPromo()">复现：未知混淆类名扫码优惠弹窗</button>
+    <button class="legit" onclick="spawnLegitLogin()">对照：正常账号登录框 (不应拦截)</button>
+    <button class="legit" onclick="spawnLegitSku()">对照：正常商品规格弹窗 (不应拦截)</button>
+    <button onclick="toggleBlocker()">切换净化器开/关</button>
+  </div>
+
+  <div class="log" id="log"></div>
+
+  <script src="../../extension/content/blocker.js"></script>
+  <script>
+    const logEl = document.getElementById("log");
+    let enabled = true;
+    function log(msg) {
+      const line = document.createElement("div");
+      line.textContent = "[" + new Date().toLocaleTimeString() + "] " + msg;
+      logEl.prepend(line);
+    }
+    window.addEventListener("jtpb:recorded", (e) => {
+      log("已拦截 -> layer=" + e.detail.layer + " target=" + e.detail.target);
+    });
+    function toggleBlocker() {
+      enabled = !enabled;
+      if (window.__JTPB_TEST_API__) {
+        window.__JTPB_TEST_API__.setSettings({ enabled });
+      }
+      log("净化器状态切换为：" + (enabled ? "开启" : "关闭"));
+    }
+    function spawnDailyRedPack() {
+      document.body.style.overflow = "hidden";
+      const el = document.createElement("div");
+      el.className = "pc-component-pcc-promotional-popup daily-red-pack-popup-overlay overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>惊喜红包加补 ¥15</h3><p>满99可用</p><div class="pc-component-pcc-close-wrap"><svg class="pc-component-countdown-ring"></svg><span>5s后自动关闭</span></div></div>';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+      log("已触发：JD 日销红包弹窗 (5s 自动关闭)");
+    }
+    function spawnUmcEquity() {
+      const el = document.createElement("div");
+      el.id = "umc-equity-content";
+      el.className = "umc-equity-content overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>恭喜获得专享优惠券</h3><p>可与店铺券叠加使用</p><button>立即使用</button></div>';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+      log("已触发：JD UMC 权益弹窗");
+    }
+    function spawnMarketingOverlay() {
+      const el = document.createElement("div");
+      el.className = "marketing-overlay marketing-overlay__h overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>大促会场直降</h3><p>限时领大额神券</p></div>';
+      document.body.appendChild(el);
+      log("已触发：JD MarketingOverlay 覆盖层");
+    }
+    function spawnObfuscatedQrPromo() {
+      document.body.style.overflow = "hidden";
+      const el = document.createElement("div");
+      el.className = "x9a8f_random_layer overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>你被优惠砸中了！</h3><p>打开手机京东扫码领 20 元无门槛红包</p><canvas class="qr-canvas" width="120" height="120"></canvas><p>5秒后自动关闭</p></div>';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5000);
+      log("已触发：未知混淆类名扫码红包弹窗（测试启发式引擎）");
+    }
+    function spawnLegitLogin() {
+      const el = document.createElement("div");
+      el.className = "login-box overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>账号登录</h3><input type="text" placeholder="手机号"/><br/><input type="password" placeholder="密码"/><br/><button onclick="this.closest(\'.login-box\').remove()">关闭</button></div>';
+      document.body.appendChild(el);
+      log("已触发：正常账号登录框（预期保留）");
+    }
+    function spawnLegitSku() {
+      const el = document.createElement("div");
+      el.className = "sku-dialog overlay-fixed";
+      el.innerHTML = '<div class="card"><h3>选择商品规格</h3><p>颜色：午夜黑 / 存储：256GB</p><button onclick="this.closest(\'.sku-dialog\').remove()">确定</button></div>';
+      document.body.appendChild(el);
+      log("已触发：正常商品规格弹窗（预期保留）");
+    }
+  </script>
+</body>
+</html>

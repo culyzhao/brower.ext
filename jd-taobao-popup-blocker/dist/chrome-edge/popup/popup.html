@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电商红包弹窗净化器</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="brand-title">电商红包弹窗净化器</div>
+      <div class="brand-sub">京东 · 淘宝 · 天猫 四层拦截引擎</div>
+    </div>
+    <label class="switch" title="总开关">
+      <input type="checkbox" id="toggle-enabled" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-value" id="stat-tab">0</div>
+      <div class="stat-label">本页已拦截</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-total">0</div>
+      <div class="stat-label">累计拦截</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">站点保护</div>
+    <div class="row">
+      <span>京东 (jd.com)</span>
+      <input type="checkbox" id="toggle-jd" />
+    </div>
+    <div class="row">
+      <span>淘宝 / 天猫 (taobao.com / tmall.com)</span>
+      <input type="checkbox" id="toggle-taobao" />
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">拦截策略</div>
+    <div class="row">
+      <span>接口层拦截 (UMC / PopSDK / MTOP)</span>
+      <input type="checkbox" id="toggle-network" />
+    </div>
+    <div class="row">
+      <span>已知弹窗精确清除</span>
+      <input type="checkbox" id="toggle-known" />
+    </div>
+    <div class="row">
+      <span>启发式识别 (倒计时/砸中/扫码弹窗)</span>
+      <input type="checkbox" id="toggle-heuristic" />
+    </div>
+    <div class="row">
+      <span>角落悬浮红包与底栏条</span>
+      <input type="checkbox" id="toggle-float" />
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <span class="panel-title">自定义屏蔽选择器 (每行一条)</span>
+      <button id="btn-save-selectors" class="btn-small" type="button">保存</button>
+    </div>
+    <textarea id="custom-selectors" rows="2" placeholder="例如：.my-annoying-popup"></textarea>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <span class="panel-title">最近拦截记录</span>
+      <button id="btn-clear-logs" class="btn-small btn-ghost" type="button">清空</button>
+    </div>
+    <ul id="log-list" class="log-list"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

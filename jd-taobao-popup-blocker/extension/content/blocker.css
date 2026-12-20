@@ -1,0 +1,79 @@
+/*
+ * 电商红包弹窗净化器 - Layer 3 零闪烁 CSS 隐藏层
+ * 仅命中经实证确认的京东/淘宝/天猫红包与营销覆盖层选择器，避免误伤正常登录、规格选择、客服、风控验证等组件。
+ */
+
+/* ============================================================
+ * 京东 (jd.com / jingdong.com) 已知营销与红包覆盖层
+ * ============================================================ */
+html:not([data-jtpb-disabled="1"]) .pc-component-pcc-promotional-popup,
+html:not([data-jtpb-disabled="1"]) .pc-component-daily-popup,
+html:not([data-jtpb-disabled="1"]) .pc-component-surprise-popup,
+html:not([data-jtpb-disabled="1"]) .pc-component-expand-popup,
+html:not([data-jtpb-disabled="1"]) .pc-component-super-popup,
+html:not([data-jtpb-disabled="1"]) .daily-red-pack-popup-overlay,
+html:not([data-jtpb-disabled="1"]) .surprise-red-pack-popup-overlay,
+html:not([data-jtpb-disabled="1"]) .daily-sales-and-surprise-popup-overlay,
+html:not([data-jtpb-disabled="1"]) .red-pack-animation,
+html:not([data-jtpb-disabled="1"]) .red-pack-animation-overlay,
+html:not([data-jtpb-disabled="1"]) #umc-equity-content,
+html:not([data-jtpb-disabled="1"]) .umc-equity-content,
+html:not([data-jtpb-disabled="1"]) #umc-new-user-modal,
+html:not([data-jtpb-disabled="1"]) #umc-video-modal,
+html:not([data-jtpb-disabled="1"]) .umc-advert,
+html:not([data-jtpb-disabled="1"]) .fusion-popup-modal,
+html:not([data-jtpb-disabled="1"]) .checkin_modal,
+html:not([data-jtpb-disabled="1"]) #coupon-package-modal,
+html:not([data-jtpb-disabled="1"]) .coupon-package-modal,
+html:not([data-jtpb-disabled="1"]) .coupon-package-modal-simple-new,
+html:not([data-jtpb-disabled="1"]) [class*="_newcomer-red-packet_"],
+html:not([data-jtpb-disabled="1"]) .marketing-overlay,
+html:not([data-jtpb-disabled="1"]) .sx-popup-config,
+html:not([data-jtpb-disabled="1"]) .cjjxhb-close-animation {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ============================================================
+ * 淘宝 / 天猫 (taobao.com / tmall.com) 已知 PopSDK 与补贴弹窗
+ * ============================================================ */
+html:not([data-jtpb-disabled="1"]) [id^="J_TBPC_POP_"],
+html:not([data-jtpb-disabled="1"]) #tbpc-pop-slot,
+html:not([data-jtpb-disabled="1"]) .pc-pop-sdk-container,
+html:not([data-jtpb-disabled="1"]) .basic-pop-tmpl-wrapper,
+html:not([data-jtpb-disabled="1"]) .custom-pop-tmpl-wrapper,
+html:not([data-jtpb-disabled="1"]) .experimentRedPackagePop,
+html:not([data-jtpb-disabled="1"]) .expRedPackagePop,
+html:not([data-jtpb-disabled="1"]) .doubleActionPop,
+html:not([data-jtpb-disabled="1"]) .doubleActionPop_container,
+html:not([data-jtpb-disabled="1"]) .couponsPop,
+html:not([data-jtpb-disabled="1"]) .couponsPopWrapper,
+html:not([data-jtpb-disabled="1"]) .platformMarketingPop,
+html:not([data-jtpb-disabled="1"]) .platformCategoryCouponDetailPop,
+html:not([data-jtpb-disabled="1"]) .tbpc_pop_countdown_close_desc,
+html:not([data-jtpb-disabled="1"]) [class*="jgwgSuccessPop"],
+html:not([data-jtpb-disabled="1"]) [class*="index_module_redPacket"],
+html:not([data-jtpb-disabled="1"]) [class*="RedPacketReminder"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* 可独立开关的角落/底部悬浮红包挂件与底栏提示 */
+html:not([data-jtpb-disabled="1"]):not([data-jtpb-allow-float="1"]) .redpacketFloat,
+html:not([data-jtpb-disabled="1"]):not([data-jtpb-allow-float="1"]) .rpRemindFloatWrapper,
+html:not([data-jtpb-disabled="1"]):not([data-jtpb-allow-float="1"]) .bottom-bar-tmpl-wrapper {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

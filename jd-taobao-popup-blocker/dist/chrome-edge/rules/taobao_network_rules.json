@@ -1,0 +1,79 @@
+[
+  {
+    "id": 2001,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "mtop.alibaba.fc.api.maoxland.containerfacade.singleview*PcTaobaoPopQuery",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["taobao.com", "tmall.com", "tmall.hk"],
+      "resourceTypes": ["xmlhttprequest", "script", "other"]
+    }
+  },
+  {
+    "id": 2002,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "mtop.taobao.pc.shop.redpocket.decision",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["taobao.com", "tmall.com", "tmall.hk"],
+      "resourceTypes": ["xmlhttprequest", "script", "other"]
+    }
+  },
+  {
+    "id": 2003,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "mtop.mktcell.gateway.read",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["taobao.com", "tmall.com", "tmall.hk"],
+      "resourceTypes": ["xmlhttprequest", "script", "other"]
+    }
+  },
+  {
+    "id": 2004,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "mtop.mktcell.gateway.write*surprise_hb_issue",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["taobao.com", "tmall.com", "tmall.hk"],
+      "resourceTypes": ["xmlhttprequest", "script", "other"]
+    }
+  },
+  {
+    "id": 2005,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "mtop.latour2.benefit.atmosphere.action",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["taobao.com", "tmall.com", "tmall.hk"],
+      "resourceTypes": ["xmlhttprequest", "script", "other"]
+    }
+  },
+  {
+    "id": 2006,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "mtop.taobao.pc.growth.pcclient.receiveloginreward",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["taobao.com", "tmall.com", "tmall.hk"],
+      "resourceTypes": ["xmlhttprequest", "script", "other"]
+    }
+  },
+  {
+    "id": 2007,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||push-v1.taobao.com/app/tbpc/tb-web-push/",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["taobao.com", "tmall.com", "tmall.hk"],
+      "resourceTypes": ["script", "xmlhttprequest", "other"]
+    }
+  }
+]

@@ -1,0 +1,95 @@
+{
+  "manifest_version": 3,
+  "name": "电商红包弹窗净化器 (JD & Taobao Popup Blocker)",
+  "short_name": "电商弹窗净化",
+  "version": "1.0.0",
+  "description": "深度拦截京东(jd.com)与淘宝/天猫(taobao.com/tmall.com)全站随机红包、优惠砸中、扫码诱导、限时补贴及自动倒计时消失覆盖层弹窗。",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "jd-tb-popup-blocker@j.zcat.net",
+      "strict_min_version": "140.0",
+      "update_url": "https://github.com/culyzhao/net.zcat/raw/refs/heads/master/firefox/updates.json",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.jd.com/*",
+    "*://*.jingdong.com/*",
+    "*://*.taobao.com/*",
+    "*://*.tmall.com/*",
+    "*://*.tmall.hk/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "jd_popup_rules",
+        "enabled": true,
+        "path": "rules/jd_network_rules.json"
+      },
+      {
+        "id": "taobao_popup_rules",
+        "enabled": true,
+        "path": "rules/taobao_network_rules.json"
+      }
+    ]
+  },
+  "background": {
+    "scripts": [
+      "background/service-worker.js"
+    ]
+  },
+  "action": {
+    "default_title": "电商红包弹窗净化器",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.jd.com/*",
+        "*://*.jingdong.com/*",
+        "*://*.taobao.com/*",
+        "*://*.tmall.com/*",
+        "*://*.tmall.hk/*"
+      ],
+      "js": [
+        "content/page-hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*.jd.com/*",
+        "*://*.jingdong.com/*",
+        "*://*.taobao.com/*",
+        "*://*.tmall.com/*",
+        "*://*.tmall.hk/*"
+      ],
+      "css": [
+        "content/blocker.css"
+      ],
+      "js": [
+        "content/blocker.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}
